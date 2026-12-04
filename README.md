@@ -70,7 +70,7 @@ inside a private network (the *tailnet*), wherever they are.
 - 🔒 **Internal web apps** (`pgadmin.`, `vaultwarden.`, `ha.`…) have a Cloudflare subdomain, but it
   points to the server's **tailnet IP**. From the Internet it leads nowhere; from the tailnet, Caddy serves
   them with valid HTTPS (certificates through the Cloudflare DNS challenge).
-- 🌐 **Only n8n** is reachable from the Internet, because it has to receive webhooks. It comes in through
+- 🌐 **Of the stacks in this repo, only n8n** is reachable from the Internet, because it has to receive webhooks. It comes in through
   a **Cloudflare Tunnel** (`cloudflared` on the host), an outbound connection, so no ports are opened either.
 - 🧭 **Pi-hole** is the home DNS and shares its network with a Tailscale node, so it can also be used
   as DNS from anywhere inside the tailnet.
@@ -125,6 +125,9 @@ With `--apply`:
 2. ⬇️ `pull` (or `build --pull` for locally built images). If there is no new version, nothing is recreated.
 3. ♻️ Recreates the containers and waits until they are steadily `running`/`healthy`.
 4. ↩️ **If they don't come up, it rolls back to the previous image on its own.**
+
+A weekly cron job runs [`_scripts/update-all.sh --apply`](_scripts/update-all.sh), which goes through
+every stack: it backs up all of them and updates only the automatic services.
 
 Each stack decides what updates automatically and what doesn't: the delicate services (Postgres,
 Pi-hole, Home Assistant…) only update when named on purpose.

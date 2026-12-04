@@ -32,6 +32,7 @@
 !/*/README.md
 !/*/.env.example
 !/_scripts/update-lib.sh
+!/_scripts/update-all.sh
 !/postgresql/exec_postgres.sh
 !/caddy/caddy-config/
 /caddy/caddy-config/*
