@@ -1,0 +1,27 @@
+services:
+  caddy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: caddy
+    restart: unless-stopped
+
+    ports:
+      - "80:80"
+      - "443:443"
+
+    environment:
+      - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN}
+      - HOMELAB_DOMAIN=${HOMELAB_DOMAIN}
+
+    volumes:
+      - ./data:/data
+      - ./config:/config
+      - ./caddy-config:/etc/caddy:ro
+
+    networks:
+      - mao_msi
+
+networks:
+  mao_msi:
+    external: true

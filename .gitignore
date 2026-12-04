@@ -1,0 +1,42 @@
+# =============================================================================
+#  Allowlist: only configuration goes into this repo.
+#  Never data, backups or secrets (.env).
+#  To add a new stack: add its folder to the list below.
+# =============================================================================
+
+# 1) Everything is ignored by default...
+/*
+!/.gitignore
+!/README.md
+!/_scripts/
+
+# ...except the stack folders
+!/caddy/
+!/dozzle/
+!/hermes/
+!/home-assistant/
+!/n8n/
+!/obsidian/
+!/pi-hole-tailscale/
+!/postgresql/
+!/vaultwarden/
+
+# 2) Inside each stack, only these files
+/*/*
+!/*/compose.yml
+!/*/docker-compose.yml
+!/*/Dockerfile
+!/*/dockerfile
+!/*/.dockerignore
+!/*/update.sh
+!/*/README.md
+!/*/.env.example
+!/_scripts/update-lib.sh
+!/postgresql/exec_postgres.sh
+!/caddy/caddy-config/
+/caddy/caddy-config/*
+!/caddy/caddy-config/Caddyfile
+
+# 3) Just in case something above lets them through
+.env
+**/backups/

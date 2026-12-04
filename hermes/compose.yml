@@ -1,0 +1,38 @@
+services:
+
+  hermes:
+    image: nousresearch/hermes-agent:latest
+    container_name: hermes
+    restart: unless-stopped
+    
+    command: gateway run
+
+    networks:
+      - mao_msi
+
+    volumes:
+      - /home/mao/hermes/data:/opt/data
+      - /home/mao/docker/obsidian/vault/Hermes:/mnt/obsidian
+
+    environment:
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY}
+      API_SERVER_KEY: ${API_SERVER_KEY}
+      API_SERVER_HOST: "0.0.0.0"
+      HERMES_DASHBOARD: "1"
+      OBSIDIAN_VAULT_PATH: /mnt/obsidian
+      HERMES_WRITE_SAFE_ROOT: /opt/data:/mnt/obsidian
+      HERMES_UID: "1000"
+      HERMES_GID: "1000" 
+
+    shm_size: "1gb"
+
+#    deploy:
+#      resources:
+#        limits:
+#          cpus: "2.0"
+#          memory: 4G
+
+networks:
+
+  mao_msi:
+    external: true

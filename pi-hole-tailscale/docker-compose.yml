@@ -1,0 +1,45 @@
+services:
+  # Contenedor "sidecar" de Tailscale
+  pihole-tailscale:
+    image: tailscale/tailscale:latest
+    container_name: pihole-tailscale
+    hostname: pihole
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    devices:
+      - /dev/net/tun
+    environment:
+      - TS_AUTH_KEY=${TS_AUTH_KEY}
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_HOSTNAME=pihole
+      - TS_ACCEPT_DNS=false
+    volumes:
+      - ./tailscale:/var/lib/tailscale
+    restart: unless-stopped
+    networks:
+      - mao_msi  # <--- MISMA RED que postgres y pgadmin
+
+  # Contenedor de Pi-hole
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    network_mode: "service:pihole-tailscale"  # <--- COMPARTE LA RED
+    depends_on:
+      - pihole-tailscale
+    environment:
+      - TZ=${TZ}
+      - WEBPASSWORD=${WEBPASSWORD}
+      - FTLCONF_dns_listeningMode=ALL
+    volumes:
+      - ./etc-pihole:/etc/pihole
+      - ./etc-dnsmasq.d:/etc/dnsmasq.d
+    cap_add:
+      - NET_ADMIN
+      - SYS_TIME
+      - SYS_NICE
+    restart: unless-stopped
+
+networks:
+  mao_msi:
+    external: true  # <--- RED EXTERNA QUE YA EXISTE

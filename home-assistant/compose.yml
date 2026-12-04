@@ -1,0 +1,24 @@
+services:
+  homeassistant:
+    container_name: home-assistant
+    image: ghcr.io/home-assistant/home-assistant:stable
+    restart: unless-stopped
+
+    environment:
+      - TZ=Europe/Madrid
+
+    volumes:
+      - ./config:/config
+
+    devices:
+      - /dev/serial/by-id/usb-ITead_Sonoff_Zigbee_3.0_USB_Dongle_Plus_48e06957a9a3ef11b1ce48bd61ce3355-if00-port0:/dev/ttyUSB0
+
+#    ports:
+#      - "8123:8123"
+    
+    networks:
+      - mao_msi
+
+networks:
+  mao_msi:
+    external: true

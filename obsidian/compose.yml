@@ -1,0 +1,25 @@
+services:
+  obsidian:
+    image: mao/obsidian:latest
+    container_name: obsidian
+
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Madrid
+
+    volumes:
+      # Configuración de Obsidian + plugins + vaults
+      - ./config:/config
+      - ./vault:/vault
+
+    shm_size: "1gb"
+
+    networks:
+      - mao_msi
+    
+    restart: unless-stopped
+
+networks:
+  mao_msi:
+    external: true

@@ -1,0 +1,41 @@
+pgadmin.{$HOMELAB_DOMAIN} {
+    tls {
+        dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+    }
+    reverse_proxy pgadmin:80
+}
+
+vaultwarden.{$HOMELAB_DOMAIN} {
+    tls {
+        dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+    }
+    reverse_proxy vaultwarden:80
+}
+
+obsidian.{$HOMELAB_DOMAIN} {
+    tls {
+        dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+    }
+    reverse_proxy obsidian:3000
+}
+
+ha.{$HOMELAB_DOMAIN} {
+    tls {
+      dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+    }
+    reverse_proxy home-assistant:8123
+}
+
+dozzle.{$HOMELAB_DOMAIN} {
+  tls {
+    dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+  }
+  reverse_proxy dozzle:8080
+}
+
+hermes.{$HOMELAB_DOMAIN} {
+  tls {
+    dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+  }
+  reverse_proxy hermes:9119
+}

@@ -1,0 +1,5 @@
+FROM lscr.io/linuxserver/obsidian:latest
+
+RUN curl -fsSL https://opencode.ai/install | bash \
+    && cp /config/.opencode/bin/opencode /usr/local/bin/opencode \
+    && chmod +x /usr/local/bin/opencode
