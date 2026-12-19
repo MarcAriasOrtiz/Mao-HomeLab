@@ -7,11 +7,11 @@
 Automations, home automation, my own AI agent, a password manager and databases,
 all self-hosted and reachable only through a Tailscale mesh network.
 
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
-![Arch Linux](https://img.shields.io/badge/Arch_Linux-host-1793D1?logo=archlinux&logoColor=white)
-![Tailscale](https://img.shields.io/badge/Tailscale-mesh_VPN-242424?logo=tailscale&logoColor=white)
-![Caddy](https://img.shields.io/badge/Caddy-HTTPS-1F88C0?logo=caddy&logoColor=white)
-![Cloudflare](https://img.shields.io/badge/Cloudflare-DNS_+_Tunnel-F38020?logo=cloudflare&logoColor=white)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/compose/)
+[![Arch Linux](https://img.shields.io/badge/Arch_Linux-host-1793D1?logo=archlinux&logoColor=white)](https://archlinux.org/)
+[![Tailscale](https://img.shields.io/badge/Tailscale-mesh_VPN-242424?logo=tailscale&logoColor=white)](https://tailscale.com/)
+[![Caddy](https://img.shields.io/badge/Caddy-HTTPS-1F88C0?logo=caddy&logoColor=white)](https://caddyserver.com/)
+[![Cloudflare](https://img.shields.io/badge/Cloudflare-DNS_+_Tunnel-F38020?logo=cloudflare&logoColor=white)](https://www.cloudflare.com/products/tunnel/)
 
 </div>
 
