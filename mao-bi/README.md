@@ -35,8 +35,10 @@ docker compose exec mao-bi python -c "import urllib.request; print(urllib.reques
 ./update.sh --apply    # backup + rebuild from the repo with automatic rollback
 ```
 
-Rebuilds the image from `~/projects/MaoBiPlatform` (whatever is checked out there). No backup step: the app
-has no data of its own (everything is views owned by `recipes_backend`).
+Rebuilds the image from `~/projects/MaoBiPlatform` (whatever is checked out there). Backup step: the `bi` schema of
+`arch_projects` (`backups/<date>/pg-arch_projects-bi.dump`), the only data the app keeps of its own: the correction
+proposals for misread receipt values (since 2026-12-19). Everything else is views owned by `recipes_backend`.
+Restore: `pg_restore -U <user> -d arch_projects --clean -n bi <file>` inside `postgres_db`.
 
 ---
 
