@@ -27,8 +27,10 @@ hard-coded: it comes from `HOMELAB_DOMAIN` in `.env`.
 | `ha.` | home-assistant:8123 |
 | `dozzle.` | dozzle:8080 |
 | `hermes.` | hermes:9119 |
+| `bi.` | mao-bi:8000 |
 
 After editing the Caddyfile: `docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile`.
+A new subdomain also needs its own DNS record in Cloudflare (A, DNS only, to the tailnet IP): there is no wildcard.
 
 ## 🚀 Start
 

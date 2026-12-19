@@ -47,6 +47,7 @@ flowchart LR
             hermes[Hermes<br/>AI agent]
             obs[Obsidian]
             dozzle[Dozzle]
+            bi[mao-bi<br/>spending BI]
         end
     end
 
@@ -54,7 +55,8 @@ flowchart LR
     ts --- pihole
     user -. "name → tailnet IP" .-> dns
     user --> caddy
-    caddy --> pgadmin & vw & obs & ha & dozzle & hermes
+    caddy --> pgadmin & vw & obs & ha & dozzle & hermes & bi
+    bi --> pg
     hook --> tunnel --> cloudflared --> n8n
     n8n --> pg & ollama & qdrant
     vw --> pg
@@ -88,6 +90,7 @@ inside a private network (the *tailnet*), wherever they are.
 | 🤖 | [hermes](hermes/) | My own AI agent (Skippy): automates tasks and documents the HomeLab | `hermes.` |
 | 📓 | [obsidian](obsidian/) | Obsidian in the browser: the "second brain" Hermes writes to | `obsidian.` |
 | 📜 | [dozzle](dozzle/) | Real-time logs for every container | `dozzle.` |
+| 📊 | [mao-bi](mao-bi/) | Spending dashboards (MaoBiPlatform), read-only over the receipts database | `bi.` |
 
 Each folder has its own README with the details: services, variables, data, how to update and how
 to restore.
@@ -137,6 +140,7 @@ Pi-hole, Home Assistant…) only update when named on purpose.
 | caddy | caddy | |
 | dozzle | dozzle | |
 | hermes | hermes | |
+| mao-bi | mao-bi (rebuilt from `~/projects/MaoBiPlatform`) | |
 | n8n | n8n, ollama | qdrant |
 | postgresql | pgadmin | postgres (pinned to 17) |
 | vaultwarden | vaultwarden | |

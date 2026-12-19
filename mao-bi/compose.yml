@@ -1,0 +1,23 @@
+# ~/docker/mao-bi/compose.yml — MaoBiPlatform (BI de gastos). Plantilla: se copia al stack al desplegar.
+services:
+  mao-bi:
+    image: mao-bi:latest
+    build:
+      context: /home/mao/projects/MaoBiPlatform
+      dockerfile: deploy/Dockerfile
+    container_name: mao-bi
+    # Mao's uid: recipes_backend keeps some file folders private to him (e.g. recipes_tickets is 700).
+    user: "1000:1000"
+    restart: unless-stopped
+    env_file: .env            # DATABASE_URL (rol mao_bi), ver .env.example
+    environment:
+      FILES_DIR: /data
+    volumes:
+      - /home/mao/data:/data:ro   # archivos originales de tickets y facturas (solo lectura)
+    networks:
+      - mao_msi
+    # Sin puertos publicados: se entra por Caddy (bi.<dominio>), solo desde la tailnet.
+
+networks:
+  mao_msi:
+    external: true

@@ -39,3 +39,10 @@ hermes.{$HOMELAB_DOMAIN} {
   }
   reverse_proxy hermes:9119
 }
+
+bi.{$HOMELAB_DOMAIN} {
+  tls {
+    dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+  }
+  reverse_proxy mao-bi:8000
+}
