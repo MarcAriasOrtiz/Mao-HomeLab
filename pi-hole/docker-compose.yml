@@ -1,0 +1,30 @@
+services:
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    hostname: pihole
+    ports:
+      # DNS on every interface of the host: home network (192.168.1.200) and tailnet (100.81.198.32).
+      # Nothing is opened on the router, so it is not reachable from the Internet.
+      - "53:53/tcp"
+      - "53:53/udp"
+      # Web admin: 80/443 belong to Caddy.
+      - "8081:80/tcp"
+    environment:
+      - TZ=${TZ}
+      - WEBPASSWORD=${WEBPASSWORD}
+      # Answer queries from any network (home LAN, tailnet), not only the local subnet.
+      - FTLCONF_dns_listeningMode=ALL
+    volumes:
+      - ./etc-pihole:/etc/pihole
+      - ./etc-dnsmasq.d:/etc/dnsmasq.d
+    cap_add:
+      - SYS_TIME
+      - SYS_NICE
+    restart: unless-stopped
+    networks:
+      - mao_msi
+
+networks:
+  mao_msi:
+    external: true

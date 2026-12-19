@@ -1,0 +1,32 @@
+services:
+  tailscale:
+    image: tailscale/tailscale:latest
+    container_name: tailscale
+    # The server's own Tailscale node (mao-arch-msi, 100.81.198.32), in a container instead of the host package.
+    # Host network + kernel mode: tailscale0 is created on the host, so SSH, Caddy (443) and everything else
+    # listening on the host is reachable through the tailnet, exactly as with the installed tailscaled.
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    devices:
+      - /dev/net/tun
+    environment:
+      - TS_USERSPACE=false
+      - TS_STATE_DIR=/var/lib/tailscale
+      # Already logged in (state copied from the host): never re-authenticate nor reset preferences on start.
+      - TS_AUTH_ONCE=true
+      # The host keeps its own DNS (NetworkManager): no MagicDNS on the server.
+      - TS_ACCEPT_DNS=false
+      # Same UDP port as the host package had, for direct connections.
+      - TS_TAILSCALED_EXTRA_ARGS=--port=41641
+    volumes:
+      - ./state:/var/lib/tailscale
+    # Healthy = connected to the tailnet (not just running): update.sh waits for it and rolls back otherwise.
+    healthcheck:
+      test: ["CMD-SHELL", "tailscale status --json --peers=false | grep -q '\"BackendState\": \"Running\"'"]
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+      retries: 3
+    restart: always

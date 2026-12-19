@@ -32,11 +32,11 @@ flowchart LR
     end
 
     subgraph host["🖥️ Server (Arch Linux)"]
+        ts[Tailscale<br/>container · host network<br/>tailnet IP]
         cloudflared[cloudflared]
         subgraph net["Docker network: mao_msi"]
             caddy[Caddy<br/>HTTPS]
-            ts[Tailscale]
-            pihole[Pi-hole]
+            pihole[Pi-hole<br/>DNS]
             n8n[n8n]
             ollama[Ollama]
             qdrant[Qdrant]
@@ -52,9 +52,9 @@ flowchart LR
     end
 
     user -- tailnet --> ts
-    ts --- pihole
     user -. "name → tailnet IP" .-> dns
-    user --> caddy
+    ts --> caddy
+    tv((📺 Home devices)) -. "DNS (optional)" .-> pihole
     caddy --> pgadmin & vw & obs & ha & dozzle & hermes & bi
     bi --> pg
     hook --> tunnel --> cloudflared --> n8n
@@ -74,15 +74,16 @@ inside a private network (the *tailnet*), wherever they are.
   them with valid HTTPS (certificates through the Cloudflare DNS challenge).
 - 🌐 **Of the stacks in this repo, only n8n** is reachable from the Internet, because it has to receive webhooks. It comes in through
   a **Cloudflare Tunnel** (`cloudflared` on the host), an outbound connection, so no ports are opened either.
-- 🧭 **Pi-hole** is the home DNS and shares its network with a Tailscale node, so it can also be used
-  as DNS from anywhere inside the tailnet.
+- 🧭 **Pi-hole** is an ad-blocking DNS on the server (home network and tailnet). Each device chooses
+  whether to use it, so if the server goes down only those devices lose DNS.
 
 ## 📦 Services
 
 | | Stack | What it does | Access |
 |---|---|---|---|
 | 🔀 | [caddy](caddy/) | Reverse proxy with automatic HTTPS (image with the Cloudflare DNS plugin) | 80 / 443 |
-| 🧭 | [pi-hole-tailscale](pi-hole-tailscale/) | Ad-blocking DNS, inside the tailnet | tailnet |
+| 🛡️ | [tailscale](tailscale/) | The server's node in the tailnet (host network): remote access to everything | tailnet |
+| 🧭 | [pi-hole](pi-hole/) | Ad-blocking DNS for the devices that choose it (home network and tailnet) | DNS 53 · web 8081 |
 | 🐘 | [postgresql](postgresql/) | Shared PostgreSQL 17 + pgAdmin | `pgadmin.` |
 | ⚙️ | [n8n](n8n/) | Automations + Ollama (local LLM) + Qdrant (vectors) | Cloudflare Tunnel |
 | 🔐 | [vaultwarden](vaultwarden/) | Bitwarden-compatible password manager | `vaultwarden.` |
@@ -107,7 +108,7 @@ cp .env.example .env     # and fill in the values
 docker compose up -d
 ```
 
-Suggested order: `postgresql` → `caddy` → `pi-hole-tailscale` → the rest (n8n and Vaultwarden need
+Suggested order: `tailscale` → `postgresql` → `caddy` → `pi-hole` → the rest (n8n and Vaultwarden need
 Postgres).
 
 ## 🔄 Updates and backups
@@ -146,7 +147,8 @@ Pi-hole, Home Assistant…) only update when named on purpose.
 | vaultwarden | vaultwarden | |
 | home-assistant | | homeassistant |
 | obsidian | | obsidian (custom image) |
-| pi-hole-tailscale | | pihole, tailscale |
+| pi-hole | | pihole |
+| tailscale | tailscale (rolls back if it does not reconnect) | |
 
 > The scripts' log output is in Spanish 🇪🇸.
 

@@ -18,7 +18,8 @@
 !/home-assistant/
 !/n8n/
 !/obsidian/
-!/pi-hole-tailscale/
+!/pi-hole/
+!/tailscale/
 !/postgresql/
 !/vaultwarden/
 
