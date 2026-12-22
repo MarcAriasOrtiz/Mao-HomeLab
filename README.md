@@ -48,6 +48,7 @@ flowchart LR
             obs[Obsidian]
             dozzle[Dozzle]
             bi[mao-bi<br/>spending BI]
+            notes[mao-notes<br/>Vault viewer]
         end
     end
 
@@ -55,7 +56,7 @@ flowchart LR
     user -. "name → tailnet IP" .-> dns
     ts --> caddy
     tv((📺 Home devices)) -. "DNS (optional)" .-> pihole
-    caddy --> pgadmin & vw & obs & ha & dozzle & hermes & bi
+    caddy --> pgadmin & vw & obs & ha & dozzle & hermes & bi & notes
     bi --> pg
     hook --> tunnel --> cloudflared --> n8n
     n8n --> pg & ollama & qdrant
@@ -92,6 +93,7 @@ inside a private network (the *tailnet*), wherever they are.
 | 📓 | [obsidian](obsidian/) | Obsidian in the browser: the "second brain" Hermes writes to | `obsidian.` |
 | 📜 | [dozzle](dozzle/) | Real-time logs for every container | `dozzle.` |
 | 📊 | [mao-bi](mao-bi/) | Spending dashboards (MaoBiPlatform), read-only over the receipts database | `bi.` |
+| 📚 | [mao-notes](mao-notes/) | Read-only web viewer of Hermes' Vault (Mao-Notes): notes, code files, graph, search | `wiki.` |
 
 Each folder has its own README with the details: services, variables, data, how to update and how
 to restore.
@@ -142,6 +144,7 @@ Pi-hole, Home Assistant…) only update when named on purpose.
 | dozzle | dozzle | |
 | hermes | hermes | |
 | mao-bi | mao-bi (rebuilt from `~/projects/MaoBiPlatform`) | |
+| mao-notes | mao-notes (rebuilt from `~/projects/Mao-Notes`) | |
 | n8n | n8n, ollama | qdrant |
 | postgresql | pgadmin | postgres (pinned to 17) |
 | vaultwarden | vaultwarden | |
@@ -157,6 +160,11 @@ Pi-hole, Home Assistant…) only update when named on purpose.
 Besides these READMEs, the HomeLab is documented in an Obsidian Vault maintained by **Hermes**, the
 agent running on the server itself: container inventory, network, decisions and procedures. Hermes
 can't see the host's disk, so the Vault is how it knows the server.
+
+An hourly cron job runs [`_scripts/estado-servidor.sh`](_scripts/estado-servidor.sh), which writes a
+**status snapshot** into the Vault (`HomeLab/Estado del servidor.md`): containers and their health,
+systemd services and failed units, disks and memory, the last result of every scheduled task, backups and
+certificate expiry. It reads no `.env` and only rewrites the note when something changed (or once a day).
 
 ## 🔒 What is (and isn't) in this repo
 

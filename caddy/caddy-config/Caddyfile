@@ -46,3 +46,11 @@ bi.{$HOMELAB_DOMAIN} {
   }
   reverse_proxy mao-bi:8000
 }
+
+wiki.{$HOMELAB_DOMAIN} {
+  tls {
+    dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+  }
+  encode zstd gzip
+  reverse_proxy mao-notes:8000
+}

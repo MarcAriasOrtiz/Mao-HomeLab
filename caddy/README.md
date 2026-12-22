@@ -28,6 +28,7 @@ hard-coded: it comes from `HOMELAB_DOMAIN` in `.env`.
 | `dozzle.` | dozzle:8080 |
 | `hermes.` | hermes:9119 |
 | `bi.` | mao-bi:8000 |
+| `wiki.` | mao-notes:8000 (with `encode zstd gzip`: the search index goes from 880 to 235 KB) |
 
 After editing the Caddyfile: `docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile`.
 A new subdomain also needs its own DNS record in Cloudflare (A, DNS only, to the tailnet IP): there is no wildcard.

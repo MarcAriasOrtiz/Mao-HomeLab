@@ -1,0 +1,21 @@
+# ~/docker/mao-notes/compose.yml — Mao-Notes (visor web del Vault de Hermes). Plantilla: se copia al stack al desplegar.
+services:
+  mao-notes:
+    image: mao-notes:latest
+    build:
+      context: /home/mao/projects/Mao-Notes
+      dockerfile: deploy/Dockerfile
+      network: host           # the default build network failed DNS lookups to PyPI (2026-12-22)
+    container_name: mao-notes
+    # Mao's uid: the Vault is his, so a note Hermes writes private is still readable.
+    user: "1000:1000"
+    restart: unless-stopped
+    volumes:
+      - /home/mao/docker/obsidian/vault/Hermes:/vault:ro   # el Vault, solo lectura: la app nunca escribe
+    networks:
+      - mao_msi
+    # Sin puertos publicados: se entra por Caddy (wiki.<dominio>), solo desde la tailnet.
+
+networks:
+  mao_msi:
+    external: true
