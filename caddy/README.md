@@ -23,11 +23,11 @@ hard-coded: it comes from `HOMELAB_DOMAIN` in `.env`.
 |---|---|
 | `pgadmin.` | pgadmin:80 |
 | `vaultwarden.` | vaultwarden:80 |
-| `obsidian.` | obsidian:3000 |
 | `ha.` | home-assistant:8123 |
 | `dozzle.` | dozzle:8080 |
 | `hermes.` | hermes:9119 |
 | `bi.` | mao-bi:8000 |
+| `langfuse.` | langfuse:3000 |
 | `wiki.` | mao-notes:8000 (with `encode zstd gzip`: the search index goes from 880 to 235 KB) |
 
 After editing the Caddyfile: `docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile`.

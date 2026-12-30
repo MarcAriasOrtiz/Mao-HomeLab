@@ -12,13 +12,6 @@ vaultwarden.{$HOMELAB_DOMAIN} {
     reverse_proxy vaultwarden:80
 }
 
-obsidian.{$HOMELAB_DOMAIN} {
-    tls {
-        dns cloudflare {env.CLOUDFLARE_API_TOKEN}
-    }
-    reverse_proxy obsidian:3000
-}
-
 ha.{$HOMELAB_DOMAIN} {
     tls {
       dns cloudflare {env.CLOUDFLARE_API_TOKEN}
@@ -53,4 +46,11 @@ wiki.{$HOMELAB_DOMAIN} {
   }
   encode zstd gzip
   reverse_proxy mao-notes:8000
+}
+
+langfuse.{$HOMELAB_DOMAIN} {
+  tls {
+    dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+  }
+  reverse_proxy langfuse:3000
 }

@@ -45,7 +45,8 @@ flowchart LR
             vw[Vaultwarden]
             ha[Home Assistant]
             hermes[Hermes<br/>AI agent]
-            obs[Obsidian]
+            obs[(Vault)]
+            lf[Langfuse]
             dozzle[Dozzle]
             bi[mao-bi<br/>spending BI]
             notes[mao-notes<br/>Vault viewer]
@@ -56,8 +57,10 @@ flowchart LR
     user -. "name → tailnet IP" .-> dns
     ts --> caddy
     tv((📺 Home devices)) -. "DNS (optional)" .-> pihole
-    caddy --> pgadmin & vw & obs & ha & dozzle & hermes & bi & notes
+    caddy --> pgadmin & vw & lf & ha & dozzle & hermes & bi & notes
     bi --> pg
+    lf --> pg
+    notes -. reads .-> obs
     hook --> tunnel --> cloudflared --> n8n
     n8n --> pg & ollama & qdrant
     vw --> pg
@@ -90,7 +93,8 @@ inside a private network (the *tailnet*), wherever they are.
 | 🔐 | [vaultwarden](vaultwarden/) | Bitwarden-compatible password manager | `vaultwarden.` |
 | 🏡 | [home-assistant](home-assistant/) | Home automation | `ha.` |
 | 🤖 | [hermes](hermes/) | My own AI agent (Skippy): automates tasks and documents the HomeLab | `hermes.` |
-| 📓 | [obsidian](obsidian/) | Obsidian in the browser: the "second brain" Hermes writes to | `obsidian.` |
+| 📓 | [obsidian](obsidian/) | Home of the **Vault** (the "second brain" Hermes writes to) and its backup. No container: read it with mao-notes | — |
+| 🔭 | [langfuse](langfuse/) | LLM observability: calls, tokens, cost and latency | `langfuse.` |
 | 📜 | [dozzle](dozzle/) | Real-time logs for every container | `dozzle.` |
 | 📊 | [mao-bi](mao-bi/) | Spending dashboards (MaoBiPlatform), read-only over the receipts database | `bi.` |
 | 📚 | [mao-notes](mao-notes/) | Read-only web viewer of Hermes' Vault (Mao-Notes): notes, code files, graph, search | `wiki.` |
@@ -149,7 +153,8 @@ Pi-hole, Home Assistant…) only update when named on purpose.
 | postgresql | pgadmin | postgres (pinned to 17) |
 | vaultwarden | vaultwarden | |
 | home-assistant | | homeassistant |
-| obsidian | | obsidian (custom image) |
+| langfuse | langfuse-redis | langfuse, worker, clickhouse, minio (pinned) |
+| obsidian | | — (Vault backup only) |
 | pi-hole | | pihole |
 | tailscale | tailscale (rolls back if it does not reconnect) | |
 

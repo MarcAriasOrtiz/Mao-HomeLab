@@ -12,6 +12,7 @@ My own AI agent, built on [Hermes Agent](https://github.com/NousResearch/hermes-
 - It mounts the **Obsidian Vault** at `/mnt/obsidian` and can write to it (`HERMES_WRITE_SAFE_ROOT`).
   That's its "second brain": it can't see the host's disk, so the Vault is how it knows the server.
 - Model: DeepSeek through its API.
+- Every turn is traced to [Langfuse](../langfuse/) by the official `langfuse` plugin (keys in `/opt/data/.env`).
 
 ## 🚀 Start
 
