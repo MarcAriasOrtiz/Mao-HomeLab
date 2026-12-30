@@ -25,7 +25,7 @@
 #    ACTUALIZAR=(svc ...)          servicios que se actualizan con --apply
 #    MANUAL=("svc|motivo" ...)     servicios que solo se actualizan si se nombran
 #    COMPOSE_ARGS=(...)            p. ej. (--profile cpu)
-#    copia() { ... }               qué se copia, con copia_volumen / copia_pg / copia_pg_todo
+#    copia() { ... }               qué se copia, con copia_volumen / copia_carpeta / copia_pg / copia_pg_todo
 #
 #  Registro: /home/mao/docker/update.log (el mismo que update-homelab.sh)
 #  Autor: Marc Arias Ortiz (Mao) + Claude Code
@@ -79,6 +79,21 @@ copia_volumen() {
     log "  ✔ copia $svc:$ruta → $nombre ($(du -h "$OUT/$nombre" | cut -f1))"
   else
     log "  ✘ copia de $svc:$ruta falló"; return 1
+  fi
+}
+
+# copia_carpeta <carpeta del stack>
+# Para carpetas del host que mao puede leer enteras: no necesita que exista ningún contenedor.
+copia_carpeta() {
+  local carpeta="$1" f="$OUT/${STACK}_$1.tar.gz" rc=0
+  [[ -d "$STACK_DIR/$carpeta" ]] || { log "  ✘ copia: no existe la carpeta '$carpeta'"; return 1; }
+  tar czf "$f" -C "$STACK_DIR" "$carpeta" >>"$LOG" 2>&1 || rc=$?
+  # tar devuelve 1 si algún fichero cambió mientras se leía (Hermes puede estar escribiendo): la copia vale
+  (( rc == 1 )) && log "  ⚠ algún fichero de '$carpeta' cambió durante la copia (detalle en el log)"
+  if (( rc <= 1 )) && gzip -t "$f" 2>>"$LOG"; then
+    log "  ✔ copia $carpeta/ → ${f##*/} ($(du -h "$f" | cut -f1))"
+  else
+    log "  ✘ copia de la carpeta '$carpeta' falló"; return 1
   fi
 }
 

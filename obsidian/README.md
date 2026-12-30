@@ -1,55 +1,34 @@
-# 📓 Obsidian
+# 📓 Obsidian Vault
 
-Obsidian in the browser ([linuxserver/obsidian](https://docs.linuxserver.io/images/docker-obsidian/)): home of the **Vault** that Hermes writes to.
+Home of the **Vault** (the "second brain" Hermes writes to) and its weekly backup. There is **no container** any more:
+the Obsidian web app was removed on 2026-12-30 and the Vault is read with [mao-notes](../mao-notes/) (`wiki.`).
 
-| Service | Image | Port / access |
-|---|---|---|
-| `obsidian` | `mao/obsidian` (local build) | — (through Caddy: `obsidian.`) |
-
-## Custom image
-
-The [`dockerfile`](dockerfile) starts from `linuxserver/obsidian` and adds [opencode](https://opencode.ai).
-To rebuild it:
-
-```bash
-docker build --pull -t mao/obsidian:latest -f dockerfile .
-./update.sh --apply obsidian     # recreates the container, with rollback
-```
-
-## 🚀 Start
-
-```bash
-docker compose up -d
-```
+⚠️ Do not delete `vault/`: `hermes` mounts it (read/write) and so does `mao-notes` (read-only).
 
 ## 💾 Data (not in git)
 
 | Where | What |
 |---|---|
-| `vault/` | the Obsidian Vaults |
-| `config/` | app configuration |
+| `vault/` | the Vault |
+| `config/` | configuration of the old container, unused |
 
-## 🔄 Updating
+## 🔄 Backup
 
 ```bash
 ./update.sh            # dry run
-./update.sh --apply    # backup + update with automatic rollback
+./update.sh --copia    # backup now (the weekly job does it with --apply)
 ```
-
-**Does not update automatically** (custom image, see above). Backup: vault and config.
-
-How it works: see the [main README](../README.md#-updates-and-backups).
 
 ## ↩️ Restoring a backup
 
-Restore a data folder (`<service>_<path>.tar.gz`), with the service stopped:
+Extract it next to the live data and compare before replacing anything (Hermes writes to the Vault):
 
 ```bash
-docker compose stop obsidian
-docker run --rm --volumes-from obsidian -v "$PWD/backups/<date>:/b" alpine:3 \
-  sh -c 'rm -rf /vault/* && tar xzf /b/obsidian_vault.tar.gz -C /'
-docker compose start obsidian
+mkdir restore && tar xzf backups/<date>/obsidian_vault.tar.gz -C restore
+diff -rq vault restore/vault
 ```
+
+Then copy back only what you need. To replace the whole Vault, stop what uses it first (`hermes`, `mao-notes`).
 
 ---
 

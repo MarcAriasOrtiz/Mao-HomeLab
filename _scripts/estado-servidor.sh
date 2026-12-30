@@ -61,7 +61,7 @@ contenedores() {
 
 # ---------------------------------------------------------------- servicios
 UNIDADES_SISTEMA=(docker cloudflared sshd cronie bluetooth auto-cpufreq thermald NetworkManager systemd-timesyncd)
-UNIDADES_USUARIO=(recipes_backend mao-notes)
+UNIDADES_USUARIO=(recipes_backend)
 
 servicios() {
   echo "| Servicio | Dónde | Arranca solo | Ahora |"
