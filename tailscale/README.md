@@ -11,7 +11,7 @@ server. Runs in a container instead of the host package (moved on 2026-12-20).
 
 `network_mode: host` + kernel mode (`TS_USERSPACE=false`): the container creates `tailscale0` **on the host**, so
 everything listening on the host is reachable through the tailnet exactly as with the installed `tailscaled`:
-[Caddy](../caddy/) on `443` (the `*.mao-datascience.com` names point to `100.81.198.32`), [Pi-hole](../pi-hole/)
+[Caddy](../caddy/) on `443` (the internal subdomains point to `100.81.198.32`), [Pi-hole](../pi-hole/)
 DNS on `53`, etc.
 
 - `TS_AUTH_ONCE=true`: it is already logged in; the identity lives in `state/`. No auth key needed.
